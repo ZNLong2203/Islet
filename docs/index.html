@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islet – Free Dynamic Island for Mac: MacBook Notch App</title>
+<meta name="description" content="Islet is a free, open-source Dynamic Island for your MacBook notch: Now Playing controls, quick notes, a Dropover-style file shelf and a focus timer. A lightweight notch app for macOS 14+ that idles at 0% CPU.">
+<meta name="keywords" content="dynamic island mac, dynamic island for macbook, macbook notch app, notch utility mac, free NotchNook alternative, boring notch, Dropover alternative, file shelf mac, now playing menu bar mac, notch music player, mac notch notes, open source notch app">
+<meta name="author" content="ZNLong2203">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0b12">
+<link rel="canonical" href="https://znlong2203.github.io/Islet/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Islet">
+<meta property="og:title" content="Islet – a free Dynamic Island for your MacBook notch">
+<meta property="og:description" content="Now Playing, quick notes, a file shelf and a focus timer, living in the space your notch already takes. Free, open source, 0% CPU at idle.">
+<meta property="og:url" content="https://znlong2203.github.io/Islet/">
+<meta property="og:image" content="https://znlong2203.github.io/Islet/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Islet – free Dynamic Island for Mac">
+<meta name="twitter:description" content="Turn your MacBook notch into a Dynamic Island: music, notes, a Dropover-style file shelf and a focus timer. Free and open source.">
+<meta name="twitter:image" content="https://znlong2203.github.io/Islet/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Islet",
+  "description": "A free, open-source Dynamic Island for the MacBook notch with Now Playing controls, quick notes, a file shelf and a focus timer.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14 or later",
+  "softwareVersion": "0.2.1",
+  "fileSize": "1MB",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://znlong2203.github.io/Islet/",
+  "downloadUrl": "https://github.com/ZNLong2203/Islet/releases/latest/download/Islet.dmg",
+  "image": "https://znlong2203.github.io/Islet/icon.png",
+  "screenshot": "https://znlong2203.github.io/Islet/screenshots/home.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "ZNLong2203", "url": "https://github.com/ZNLong2203" },
+  "codeRepository": "https://github.com/ZNLong2203/Islet"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I get the Dynamic Island on a Mac?",
+      "acceptedAnswer": { "@type": "Answer", "text": "macOS doesn't have a Dynamic Island, but Islet adds one around the MacBook notch. Download Islet.dmg, drag it to Applications and open it. Hover over the notch to open the island." } },
+    { "@type": "Question", "name": "Is Islet free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Islet is free and open source under the MIT license, with no subscription, account, ads or tracking." } },
+    { "@type": "Question", "name": "Does Islet work on a Mac without a notch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. On Macs without a notch, and on external displays, Islet shows a floating island at the top centre of the screen." } },
+    { "@type": "Question", "name": "Which music apps does Islet show?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Anything that reports to macOS Now Playing: Apple Music, Spotify, YouTube in any browser, podcasts and more, including on macOS 15.4 and later." } },
+    { "@type": "Question", "name": "Is Islet a free alternative to NotchNook or Dropover?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Islet covers the everyday parts of both: a notch with music controls and live activities, plus a file shelf you can fill by dragging, shaking a file or using Add to Islet in Finder's right-click menu. It is free and idles at 0% CPU." } },
+    { "@type": "Question", "name": "Does Islet slow down my Mac?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Animations run on Core Animation, so Islet uses 0% CPU when idle and while music plays, and about 15 MB of memory." } }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --pink: #ff5fa2; --violet: #8a5cff; --blue: #4b8bff; --green: #3ccf7a; --orange: #ff9f43;
+  --bg: #f7f6fb; --card: #ffffff; --text: #14121c; --muted: #605b70; --line: #e7e4ef;
+  --shadow: 0 12px 32px rgba(30, 16, 60, .10);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b0b12; --card: #15141d; --text: #efedf6; --muted: #a29db3; --line: #24222f; --shadow: 0 12px 32px rgba(0,0,0,.45); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
+h1, h2, h3 { font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.12; margin: 0 0 .5em; }
+a { color: var(--violet); }
+img { max-width: 100%; height: auto; display: block; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+pre { background: #121020; color: #e6defc; padding: 16px 18px; border-radius: 12px; overflow-x: auto; }
+kbd { font: 600 .85em ui-monospace, "SF Mono", Menlo, monospace; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 1px 0 var(--line); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero: a night-sky desktop with the island hanging from the top */
+.hero { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 0 0 40px;
+  background: radial-gradient(1200px 600px at 15% 110%, rgba(255,95,162,.45), transparent 60%),
+              radial-gradient(900px 500px at 90% 100%, rgba(138,92,255,.55), transparent 60%),
+              linear-gradient(180deg, #07060c, #1a1033 60%, #2a1650); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.brand img { width: 30px; height: 30px; border-radius: 7px; }
+.notch b span:nth-child(2) { animation-delay: .2s; } .notch b span:nth-child(3) { animation-delay: .4s; } .hero h1 { font-size: clamp(38px, 6vw, 66px); letter-spacing: -.025em; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--pink), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { font-size: clamp(18px, 2.1vw, 22px); max-width: 760px; margin: 0 auto 30px; opacity: .88; }
+.cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn.primary { color: #fff; background: linear-gradient(90deg, var(--pink), var(--violet)); box-shadow: 0 8px 26px rgba(255,95,162,.45); }
+.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,95,162,.6); }
+.btn.ghost { color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); }
+.brew { display: inline-flex; align-items: center; gap: 10px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 10px 14px; font: 14px/1.4 ui-monospace, "SF Mono", Menlo, monospace; text-align: left; max-width: 100%; }
+.brew span { overflow-x: auto; white-space: nowrap; }
+.brew button { background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; flex: none; }
+.chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 22px 0 40px; font-size: 14px; opacity: .85; }
+.chips span { padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.1); }
+
+/* The demo: tabs switch the island between its screens */
+.demo { max-width: 1000px; margin: 0 auto; }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); margin-bottom: 18px; }
+.tabs button { border: 0; background: transparent; color: rgba(255,255,255,.7); font: 600 15px/1 -apple-system, sans-serif; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: rgba(255,255,255,.18); color: #fff; }
+.stage { position: relative; aspect-ratio: 1600 / 500; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+.stage img.on { opacity: 1; }
+.caption { margin-top: 14px; font-size: 15px; opacity: .75; min-height: 1.6em; }
+
+section { padding: 84px 0; }
+section.alt { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.eyebrow { color: var(--pink); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+h2 { font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -.01em; }
+.sub { color: var(--muted); font-size: 19px; max-width: 760px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 36px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+.stat b { display: block; font: 700 38px/1.1 ui-rounded, -apple-system, sans-serif; background: linear-gradient(90deg, var(--pink), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { color: var(--muted); font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 36px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); }
+.card h3 { font-size: 21px; display: flex; align-items: center; gap: 10px; }
+.card p { color: var(--muted); margin: 0; }
+.tile { width: 38px; height: 38px; border-radius: 11px; display: inline-grid; place-items: center; color: #fff; font-size: 19px; flex: none; }
+.feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 48px; align-items: center; }
+.feature.flip { grid-template-columns: 1.35fr 1fr; }
+.feature.flip > :first-child { order: 2; }
+.feature img { border-radius: 14px; box-shadow: var(--shadow); }
+.stack { display: grid; gap: 14px; }
+@media (max-width: 860px) { .feature, .feature.flip { grid-template-columns: 1fr; } .feature.flip > :first-child { order: 0; }  }
+ul.ticks { list-style: none; padding: 0; margin: 18px 0 0; }
+ul.ticks li { padding-left: 30px; position: relative; margin: 10px 0; }
+ul.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+table { width: 100%; border-collapse: collapse; margin-top: 26px; background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+td.yes { color: var(--green); font-weight: 700; }
+td.no { color: var(--pink); }
+.table-scroll { overflow-x: auto; }
+.steps { counter-reset: step; display: grid; gap: 18px; margin-top: 30px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 22px 74px; position: relative; box-shadow: var(--shadow); }
+.step::before { counter-increment: step; content: counter(step); position: absolute; left: 22px; top: 22px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; background: linear-gradient(135deg, var(--pink), var(--violet)); }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 650; font-size: 18px; }
+details p { color: var(--muted); margin: 12px 0 0; }
+.final { text-align: center; color: #fff; background: linear-gradient(180deg, #1a1033, #07060c); }
+.final .sub { color: rgba(255,255,255,.8); margin: 0 auto 28px; }
+footer { padding: 34px 0 50px; color: var(--muted); font-size: 15px; text-align: center; }
+footer a { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .stage img { transition: none; } html { scroll-behavior: auto; } }
+/* The page's own Dynamic Island: fixed at the top, morphs with the section in view, opens into the menu on hover */
+.island { position: fixed; top: 0; left: 50%; z-index: 50; transform: translateX(-50%);
+  width: var(--w, 210px); height: var(--h, 38px); background: #000; border-radius: 0 0 20px 20px; color: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 14px 40px rgba(0,0,0,.45); overflow: hidden; cursor: pointer;
+  transition: width .55s cubic-bezier(.34,1.4,.5,1), height .55s cubic-bezier(.34,1.4,.5,1), border-radius .4s ease; }
+.island .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px;
+  opacity: 0; transform: scale(.9); filter: blur(6px); transition: opacity .3s ease, transform .4s ease, filter .3s ease; pointer-events: none; white-space: nowrap; font: 600 13.5px/1 -apple-system, sans-serif; }
+.island[data-state="music"] .face.music, .island[data-state="features"] .face.features, .island[data-state="shelf"] .face.shelf,
+.island[data-state="install"] .face.install, .island[data-state="faq"] .face.faq, .island[data-state="drop"] .face.drop,
+.island.open .face.menu { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+.island.open .face:not(.menu) { opacity: 0 !important; pointer-events: none !important; }
+.island.open[data-state] { --w: 560px; --h: 96px; border-radius: 0 0 30px 30px; }
+.island[data-state="music"] { --w: 250px; }
+.island[data-state="features"] { --w: 270px; }
+.island[data-state="shelf"] { --w: 300px; }
+.island[data-state="install"] { --w: 330px; --h: 44px; }
+.island[data-state="faq"] { --w: 250px; }
+.island[data-state="drop"] { --w: 420px; --h: 70px; border-radius: 0 0 28px 28px; }
+.island .art { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #ffd27a, var(--pink) 55%, var(--violet)); flex: none; }
+.island .bars { display: flex; gap: 2.5px; align-items: center; height: 16px; }
+.island .bars span { width: 3px; border-radius: 2px; background: var(--pink); animation: bar .9s ease-in-out infinite alternate; }
+.island .bars span:nth-child(2) { animation-delay: .25s; background: #ff7fb6; } .island .bars span:nth-child(3) { animation-delay: .5s; background: var(--violet); } .island .bars span:nth-child(4) { animation-delay: .1s; }
+@keyframes bar { from { height: 3px; } to { height: 16px; } }
+.island .dim { opacity: .6; font-weight: 500; }
+.island .pill { padding: 6px 12px; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--violet)); color: #fff; text-decoration: none; font-weight: 700; }
+.island .face.menu { flex-direction: column; justify-content: flex-end; gap: 10px; padding: 12px 18px 14px; }
+.island .menu-top { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+.island .menu-top b { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.island .menu-top img { width: 22px; height: 22px; border-radius: 6px; }
+.island .menu-links { display: flex; width: 100%; justify-content: space-between; }
+.island .menu-links a { color: rgba(255,255,255,.75); text-decoration: none; font-weight: 600; font-size: 14px; padding: 6px 10px; border-radius: 10px; }
+.island .menu-links a:hover { color: #fff; background: rgba(255,255,255,.12); }
+@media (max-width: 600px) { .island.open[data-state] { --w: calc(100vw - 24px); --h: 104px; } .island .menu-links { flex-wrap: wrap; justify-content: center; } }
+
+/* Hero sky: slow aurora */
+.hero::before, .hero::after { content: ""; position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(90px); opacity: .5; pointer-events: none; }
+.hero::before { background: radial-gradient(circle, rgba(255,95,162,.55), transparent 65%); left: -25vmax; bottom: -40vmax; animation: drift 22s ease-in-out infinite alternate; }
+.hero::after { background: radial-gradient(circle, rgba(138,92,255,.6), transparent 65%); right: -25vmax; top: -30vmax; animation: drift 28s ease-in-out infinite alternate-reverse; }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(8vmax, -6vmax) scale(1.15); } }
+.hero > * { position: relative; z-index: 1; }
+.topbar { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 14px 24px 0; height: 60px; }
+.topbar a.gh { color: #fff; opacity: .8; text-decoration: none; font-weight: 600; }
+.hero .spacer { height: 52px; }
+
+/* The demo sits in a MacBook screen that fades into the sky */
+.screen { position: relative; padding: 12px 12px 0; border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #2a2833, #121118);
+  box-shadow: 0 40px 100px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
+.screen .stage { border-radius: 14px 14px 0 0; box-shadow: none; }
+.glow { position: absolute; inset: -40px 10% auto; height: 200px; background: radial-gradient(closest-side, rgba(255,95,162,.35), transparent); filter: blur(30px); z-index: -1; }
+
+/* Cards light up with a gradient edge */
+.card { border: 1px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(var(--line), var(--line)) border-box; transition: transform .25s ease, background .25s ease; }
+.card:hover { transform: translateY(-4px); background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, var(--pink), var(--violet)) border-box; }
+
+/* Gentle reveal on scroll (only when JavaScript runs, so nothing is hidden from crawlers without it) */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero::after, .island .bars span { animation: none; }
+  .island, .island .face, .js .reveal { transition: none; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 600px) { .topbar { padding-top: 48px; height: 96px; } .hero .spacer { height: 20px; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.replace("no-js", "js");</script>
+
+<div class="island" id="island" data-state="music" role="navigation" aria-label="Main">
+  <div class="face music" aria-hidden="true"><span class="art"></span><span class="bars"><span></span><span></span><span></span><span></span></span></div>
+  <div class="face features" aria-hidden="true"><span>✨</span><span>Everything it does</span><span class="dim">6</span></div>
+  <div class="face shelf" aria-hidden="true"><span>📥</span><span>Drop files on the notch</span><span class="dim">⌃⌥D</span></div>
+  <div class="face install"><span>Islet 0.2.1 · free</span><a class="pill" href="https://github.com/ZNLong2203/Islet/releases/latest/download/Islet.dmg">Download</a></div>
+  <div class="face faq" aria-hidden="true"><span>💬</span><span>Questions people ask</span><span class="dim">?</span></div>
+  <div class="face drop" aria-hidden="true"><span>📥</span><span>That's the shelf. Islet does this on your Mac.</span></div>
+  <div class="face menu">
+    <div class="menu-top"><b><img src="icon.png" alt="" width="22" height="22"> Islet</b><a class="pill" href="https://github.com/ZNLong2203/Islet/releases/latest/download/Islet.dmg">Download</a></div>
+    <div class="menu-links">
+      <a href="#features">Features</a><a href="#music">Music</a><a href="#shelf">File shelf</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/ZNLong2203/Islet">GitHub</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero" data-island="music">
+  <div class="topbar">
+    <div class="brand"><img src="icon.png" alt="" width="30" height="30"> Islet</div>
+    <a class="gh" href="https://github.com/ZNLong2203/Islet">GitHub ↗</a>
+  </div>
+  <div class="spacer" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>A free <em>Dynamic Island</em><br>for your MacBook notch</h1>
+    <p class="lead">Islet turns the notch into something useful: <strong>Now Playing controls, quick notes, a Dropover-style file shelf and a focus timer</strong>, in the space your notch already takes. It's open source and idles at 0% CPU.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/ZNLong2203/Islet/releases/latest/download/Islet.dmg">⬇ Download for Mac</a>
+      <a class="btn ghost" href="https://github.com/ZNLong2203/Islet">★ Star on GitHub</a>
+    </div>
+    <div class="brew" role="group" aria-label="Install with Homebrew">
+      <span>brew tap znlong2203/islet https://github.com/ZNLong2203/Islet &amp;&amp; brew install --cask znlong2203/islet/islet</span>
+      <button type="button" onclick="copyBrew(this)">Copy</button>
+    </div>
+    <div class="chips"><span>100% free</span><span>MIT open source</span><span>~1 MB download</span><span>macOS 14+</span><span>No account, no tracking</span></div>
+
+    <div class="demo">
+      <div class="tabs" role="tablist" aria-label="Islet screens">
+        <button role="tab" aria-selected="true" data-i="0">Music</button>
+        <button role="tab" aria-selected="false" data-i="1">Notes</button>
+        <button role="tab" aria-selected="false" data-i="2">Shelf</button>
+        <button role="tab" aria-selected="false" data-i="3">Timer</button>
+      </div>
+      <div class="screen"><div class="glow" aria-hidden="true"></div>
+      <div class="stage">
+        <img class="on" src="screenshots/home.png" alt="Islet expanded under the MacBook notch with Now Playing controls, album art and today's date" width="1600" height="500">
+        <img src="screenshots/notes.png" alt="Quick notes scratchpad inside the notch, opened with Control-Option-N" width="1600" height="500" loading="lazy">
+        <img src="screenshots/shelf-actions.png" alt="File shelf in the notch holding a PNG, a PDF, a text snippet, a link and a zip, with share, AirDrop, copy and zip buttons" width="1600" height="500" loading="lazy">
+        <img src="screenshots/timer.png" alt="Focus timer with a progress ring and 5, 15, 25 and 45 minute presets" width="1600" height="500" loading="lazy">
+      </div>
+      </div>
+      <p class="caption" id="caption">Music from Apple Music, Spotify or YouTube, with album art and seek.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section data-island="music">
+    <div class="wrap reveal">
+      <p class="eyebrow">Why Islet</p>
+      <h2>Your notch is dead space. It doesn't have to be.</h2>
+      <p class="sub">Every MacBook since 2021 has a black notch in the menu bar that does nothing but hold a camera. Islet grows a Dynamic Island around it, like the one on iPhone, and keeps it out of your way until you hover over it.</p>
+      <div class="stats">
+        <div class="stat"><b>0%</b><span>CPU when idle and while music plays, thanks to Core Animation</span></div>
+        <div class="stat"><b>~15 MB</b><span>of memory at idle, measured with <code>top</code></span></div>
+        <div class="stat"><b>~1 MB</b><span>download, a native SwiftUI app</span></div>
+        <div class="stat"><b>$0</b><span>MIT licensed, no subscription, no account</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="features" data-island="features">
+    <div class="wrap reveal">
+      <p class="eyebrow">Features</p>
+      <h2>Everything a Mac notch app should do</h2>
+      <div class="grid">
+        <div class="card"><h3><span class="tile" style="background:var(--pink)">🎵</span>Now Playing</h3><p>Apple Music, Spotify, YouTube in any browser and podcasts. Album art with a matching glow, drag-to-seek, play, pause and skip, even on macOS 15.4 and later.</p></div>
+        <div class="card"><h3><span class="tile" style="background:var(--violet)">〰️</span>Live activities</h3><p>While music plays, the notch grows "wings" with the cover and a visualizer tinted to the album. Track changes, charging and low battery pop out for a moment.</p></div>
+        <div class="card"><h3><span class="tile" style="background:var(--blue)">📝</span>Quick notes</h3><p>Press <kbd>⌃⌥N</kbd> in any app and type straight into a scratchpad in the notch. <kbd>Esc</kbd> takes you back. Notes save automatically.</p></div>
+        <div class="card"><h3><span class="tile" style="background:var(--green)">📥</span>File shelf</h3><p>Park files, images, links and text while you switch apps or Spaces, then drag them out, AirDrop, share or zip them.</p></div>
+        <div class="card"><h3><span class="tile" style="background:var(--orange)">⏱</span>Focus timer</h3><p>Pomodoro presets of 5, 15, 25 and 45 minutes. The countdown sits beside the notch, and a chime plays when time is up.</p></div>
+        <div class="card"><h3><span class="tile" style="background:#64748b">📁</span>New Folder Inside</h3><p>Like Windows' <em>New → Folder</em>: right-click a folder in Finder to create a new folder inside it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="music" data-island="music">
+    <div class="wrap feature reveal">
+      <div>
+        <p class="eyebrow">Now Playing for Mac</p>
+        <h2>Control your music from the notch</h2>
+        <p class="sub">Islet reads macOS Now Playing, so it works with any app that shows up in Control Center. Change tracks and the island drops down to tell you what's next.</p>
+        <ul class="ticks">
+          <li>Album-coloured visualizer beside the notch while music plays</li>
+          <li>Click the cover to jump to the playing app</li>
+          <li>Your calendar's next events sit next to the music</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <img src="screenshots/wings.png" alt="Compact live activity: album art left of the notch and an animated visualizer on the right" width="1600" height="150" loading="lazy">
+        <img src="screenshots/peek-track.png" alt="Track change notification dropping down from the notch" width="1600" height="220" loading="lazy">
+        <img src="screenshots/charging.png" alt="Charging indicator beside the notch" width="1600" height="150" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="shelf" data-island="shelf">
+    <div class="wrap feature flip reveal">
+      <div>
+        <p class="eyebrow">A free Dropover alternative</p>
+        <h2>A file shelf in your notch</h2>
+        <p class="sub">Drop things on the shelf while you go find where they belong. Five ways to add something:</p>
+        <ul class="ticks">
+          <li><b>Drag it onto the notch.</b> The island opens by itself.</li>
+          <li><b>Shake a dragged file</b> and a drop zone appears right under your cursor.</li>
+          <li><b>Right-click → Add to Islet</b> in Finder, or on selected text in any app.</li>
+          <li><kbd>⌃⌥V</kbd> adds the clipboard, and <kbd>⌃⌥D</kbd> opens the shelf.</li>
+          <li><code>open -a Islet file</code> from a script.</li>
+        </ul>
+        <p class="sub" style="margin-top:16px">Select several items and drag them out together, or share, AirDrop, copy and zip them. Files stay where they are; the shelf only remembers them.</p>
+      </div>
+      <div class="stack">
+        <img src="screenshots/shelf-actions.png" alt="File shelf with five items, two selected, and buttons to share, AirDrop, copy and zip" width="1600" height="500" loading="lazy">
+        <img src="screenshots/dropzone.png" alt="Drop zone that appears next to the cursor when a dragged file is shaken" width="700" height="280" loading="lazy" style="max-width:360px;margin:0 auto">
+      </div>
+    </div>
+  </section>
+
+  <section data-island="features">
+    <div class="wrap reveal">
+      <p class="eyebrow">Compare</p>
+      <h2>Islet vs NotchNook, boring.notch and Dropover</h2>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>Islet</th><th>NotchNook</th><th>boring.notch</th><th>Dropover</th></tr></thead>
+        <tbody>
+          <tr><td>Price</td><td class="yes">Free</td><td>Paid</td><td class="yes">Free</td><td>Paid</td></tr>
+          <tr><td>Open source</td><td class="yes">Yes (MIT)</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+          <tr><td>Now Playing in the notch</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td></tr>
+          <tr><td>File shelf, shake to open</td><td class="yes">Yes</td><td>Shelf</td><td>Shelf</td><td class="yes">Yes</td></tr>
+          <tr><td>Global quick-notes shortcut</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="sub" style="margin-top:18px">boring.notch has more features; NotchNook and Dropover are polished paid apps. Islet aims to be the lightweight one.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="install" data-island="install">
+    <div class="wrap reveal">
+      <p class="eyebrow">Install</p>
+      <h2>Get the Dynamic Island on your Mac in a minute</h2>
+      <div class="steps">
+        <div class="step"><b>Download <a href="https://github.com/ZNLong2203/Islet/releases/latest/download/Islet.dmg">Islet.dmg</a></b> (about 1 MB) and drag Islet into Applications.</div>
+        <div class="step"><b>Open it.</b> macOS warns because Islet isn't notarized yet. Go to <em>System Settings → Privacy &amp; Security</em> and click <em>Open Anyway</em>. You do this once, and Homebrew skips it.</div>
+        <div class="step"><b>Hover over the notch.</b> The island opens. Islet starts with your Mac from then on, and the ⚙️ menu turns that off.</div>
+      </div>
+      <p class="sub" style="margin-top:22px">Prefer Homebrew?</p>
+      <pre>brew tap znlong2203/islet https://github.com/ZNLong2203/Islet
+brew install --cask znlong2203/islet/islet</pre>
+      <p class="sub">Requires macOS 14 Sonoma or later on Apple Silicon. Macs without a notch get a floating island at the top centre of the screen. English and Vietnamese are built in.</p>
+    </div>
+  </section>
+
+  <section id="faq" data-island="faq">
+    <div class="wrap reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions people ask</h2>
+      <details open><summary>How do I get the Dynamic Island on a Mac?</summary><p>macOS doesn't have one, but Islet adds it around the MacBook notch. Download Islet.dmg, drag it to Applications and open it, then hover over the notch.</p></details>
+      <details><summary>Is Islet free?</summary><p>Yes. It's MIT-licensed open source with no subscription, account, ads or tracking. Islet makes no network requests.</p></details>
+      <details><summary>Does it work on a Mac without a notch?</summary><p>Yes. On Macs without a notch, and on external displays, Islet shows a floating island at the top centre of the screen.</p></details>
+      <details><summary>Which music apps does Islet show?</summary><p>Anything that reports to macOS Now Playing: Apple Music, Spotify, YouTube in any browser, podcasts and more. On macOS 15.4 and later it reads Now Playing through the bundled open-source <a href="https://github.com/ungive/mediaremote-adapter">mediaremote-adapter</a>.</p></details>
+      <details><summary>Is Islet a free alternative to NotchNook or Dropover?</summary><p>It covers the everyday parts of both: a notch with music controls and live activities, and a file shelf you fill by dragging, shaking a file or right-clicking <em>Add to Islet</em> in Finder.</p></details>
+      <details><summary>Does Islet slow down my Mac?</summary><p>No. Animations run on Core Animation, so Islet uses 0% CPU at idle and while music plays, and about 15 MB of memory. It needs no Accessibility or Screen Recording permission.</p></details>
+      <details><summary>How do I uninstall it?</summary><p>Run <code>brew uninstall --zap --cask islet</code>, or quit Islet from ⚙️ and drag it to the Trash.</p></details>
+    </div>
+  </section>
+
+  <section class="final" data-island="install">
+    <div class="wrap">
+      <h2>Make the notch worth having</h2>
+      <p class="sub">Free, open source and about 1 MB. Takes a minute to install.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/ZNLong2203/Islet/releases/latest/download/Islet.dmg">⬇ Download Islet for Mac</a>
+        <a class="btn ghost" href="https://github.com/ZNLong2203/Islet">★ Star on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Islet is MIT-licensed and made by <a href="https://github.com/ZNLong2203">ZNLong2203</a>. Also by me: <a href="https://znlong2203.github.io/Ebb/">Ebb</a>, a free disk cleaner for Mac that understands developer junk.</p>
+    <p>Islet is not affiliated with Apple. Dynamic Island and MacBook are trademarks of Apple Inc. Other names belong to their owners.</p>
+  </div>
+</footer>
+
+<script>
+function copyBrew(button) {
+  const text = "brew tap znlong2203/islet https://github.com/ZNLong2203/Islet && brew install --cask znlong2203/islet/islet";
+  navigator.clipboard.writeText(text).then(() => {
+    button.textContent = "Copied ✓";
+    setTimeout(() => { button.textContent = "Copy"; }, 1800);
+  });
+}
+
+// Tabs switch the demo; it also cycles by itself until someone picks a tab.
+(() => {
+  const tabs = [...document.querySelectorAll(".tabs button")];
+  const shots = [...document.querySelectorAll(".stage img")];
+  const caption = document.getElementById("caption");
+  const captions = [
+    "Music from Apple Music, Spotify or YouTube, with album art and seek.",
+    "Press ⌃⌥N in any app to jot something down. Esc takes you back.",
+    "Park files, links and text, then drag them out together.",
+    "A focus timer whose countdown stays beside the notch."
+  ];
+  let current = 0, timer = null;
+  function show(i) {
+    current = i;
+    tabs.forEach((t, j) => t.setAttribute("aria-selected", j === i));
+    shots.forEach((s, j) => s.classList.toggle("on", j === i));
+    caption.textContent = captions[i];
+  }
+  tabs.forEach((t, i) => t.addEventListener("click", () => { clearInterval(timer); show(i); }));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    timer = setInterval(() => show((current + 1) % shots.length), 4500);
+  }
+})();
+// The page's island follows the section in view, opens into the menu on hover or tap,
+// and reacts when a file is dragged over the page.
+(() => {
+  const island = document.getElementById("island");
+  let state = "music";
+  const set = (s) => { state = s; if (island.dataset.state !== "drop") island.dataset.state = s; };
+  const seen = new Map();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => seen.set(e.target, e.intersectionRatio));
+    let best = null, ratio = 0;
+    seen.forEach((r, el) => { if (r > ratio) { ratio = r; best = el; } });
+    if (best) set(best.dataset.island);
+  }, { threshold: [0, .25, .5, .75, 1] });
+  document.querySelectorAll("[data-island]").forEach((el) => io.observe(el));
+
+  const canHover = matchMedia("(hover: hover)").matches;
+  if (canHover) {
+    island.addEventListener("mouseenter", () => island.classList.add("open"));
+    island.addEventListener("mouseleave", () => island.classList.remove("open"));
+  } else {
+    island.addEventListener("click", (e) => { if (!e.target.closest("a")) island.classList.toggle("open"); });
+  }
+  island.querySelectorAll(".menu a[href^='#']").forEach((a) => a.addEventListener("click", () => island.classList.remove("open")));
+
+  let dragDepth = 0, dropTimer;
+  const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+  addEventListener("dragenter", (e) => { if (!hasFiles(e)) return; dragDepth++; clearTimeout(dropTimer); island.dataset.state = "drop"; });
+  addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; dropTimer = setTimeout(() => { island.dataset.state = state; }, 300); } });
+  addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+  addEventListener("drop", (e) => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth = 0; dropTimer = setTimeout(() => { island.dataset.state = state; }, 2200); });
+
+  const reveal = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+})();
+</script>
+</body>
+</html>

@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="https://github.com/ZNLong2203/Islet/releases/latest/download/Islet.dmg"><b>⬇️ Download Islet.dmg</b></a>
+  &nbsp;·&nbsp; <a href="https://znlong2203.github.io/Islet/">🌐 Website</a>
   &nbsp;·&nbsp; <a href="#homebrew">Homebrew</a>
   &nbsp;·&nbsp; <a href="#features">Features</a>
   &nbsp;·&nbsp; <a href="#faq">FAQ</a>
