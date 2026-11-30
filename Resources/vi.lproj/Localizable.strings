@@ -51,3 +51,7 @@
 "Drop here to add to Islet" = "Thả vào đây để thêm vào Islet";
 "Shake a dragged file to open drop zone" = "Lắc file đang kéo để mở vùng thả";
 "Remove from shelf after dragging out" = "Gỡ khỏi kệ sau khi kéo ra";
+
+/* New Folder Inside */
+"untitled folder" = "thư mục không tên";
+"Islet couldn't create a folder there." = "Islet không tạo được thư mục ở đó.";

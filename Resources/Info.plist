@@ -66,6 +66,24 @@
 				<string>NSStringPboardType</string>
 			</array>
 		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>New Folder Inside</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>newFolderInside</string>
+			<key>NSPortName</key>
+			<string>Islet</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendTypes</key>
+			<array>
+				<string>public.file-url</string>
+				<string>NSFilenamesPboardType</string>
+			</array>
+		</dict>
 	</array>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Shows your upcoming events right in the notch.</string>

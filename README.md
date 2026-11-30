@@ -57,6 +57,9 @@ Click a tile to select it, then drag the whole selection out at once. Share, Air
 <p align="center"><img src="docs/screenshots/shelf-actions.png" alt="File shelf with five items, two selected, and buttons to share, AirDrop, copy and zip"></p>
 <p align="center"><img src="docs/screenshots/dropzone.png" alt="The drop zone that appears next to the cursor when a dragged file is shaken" width="350"></p>
 
+### 📁 New Folder Inside
+Like Windows' *New → Folder*: right-click a folder in Finder and choose **Services → New Folder Inside**, and an "untitled folder" appears inside it, already selected so **Return** renames it. With a file selected, the new folder goes next to the file. Finder shows the entry at the bottom of the right-click menu, under *Services* when a folder has several (Terminal adds two of its own).
+
 ### ⏱ Focus timer
 A Pomodoro timer with 5, 15, 25 and 45 minute presets. The countdown stays beside the notch while you work, and a chime sounds when time is up.
 
@@ -112,6 +115,7 @@ Islet turns on **Launch at login** the first time it runs from Applications. You
 | Put files on the shelf | Drag them onto the notch, shake them while dragging, or right-click → **Add to Islet** in Finder |
 | Put the clipboard on the shelf | **⌃⌥V** |
 | Open or close the shelf | **⌃⌥D** |
+| Make a folder inside a folder | Right-click it in Finder → **Services → New Folder Inside** |
 | Seek | Drag the progress bar |
 | Open the playing app | Click the album art |
 | Settings | ⚙️ in the top-right corner: haptics, shake to open the drop zone, remove from shelf after dragging out, launch at login, language (English / Tiếng Việt), quit |
@@ -130,8 +134,8 @@ No. Islet makes no network requests and has no analytics. Notes, shelf items and
 **How is Islet different from NotchNook, Alcove or boring.notch?**
 NotchNook and Alcove are polished paid apps. [boring.notch](https://github.com/TheBoredTeam/boring.notch) is a great open-source option with more features. Islet aims to be the lightweight one: a sub-1 MB download that idles at 0% CPU, with a global quick-notes shortcut.
 
-**I don't see "Add to Islet" in Finder's right-click menu.**
-It appears at the bottom of the menu once Islet has run at least once. If it's missing, open Islet, then restart Finder (`killall Finder`). You can also switch it on under *System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders*, and give it a shortcut there.
+**I don't see "Add to Islet" or "New Folder Inside" in Finder's right-click menu.**
+They appear at the bottom of the menu, or under *Services* there, once Islet has run at least once. If it's missing, open Islet, then restart Finder (`killall Finder`). You can also switch it on under *System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders*, and give it a shortcut there. Turning off services you never use (such as *New Terminal at Folder*) there brings Islet's entries out of the *Services* submenu.
 
 **How do I uninstall it?**
 Run `brew uninstall --zap --cask islet`, or quit Islet from ⚙️ and drag it to the Trash.
