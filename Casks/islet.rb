@@ -1,6 +1,6 @@
 cask "islet" do
-  version "0.2.0"
-  sha256 "50b0fcb9be9b6018215b04a15d43c6cae03dba7f6ed723353d32c45b8ff78a81"
+  version "0.2.1"
+  sha256 "76abd9bff499595d3a7bfbea4bd2dfc7f423b43903776b2ceacd7241fbdd1ba1"
 
   url "https://github.com/ZNLong2203/Islet/releases/download/v#{version}/Islet-#{version}.zip"
   name "Islet"
